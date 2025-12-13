@@ -1,10 +1,11 @@
 installation:
   version: 6.0.0-alpha.16
-  installDate: '2025-12-13T21:19:49.401Z'
-  lastUpdated: '2025-12-13T21:19:49.401Z'
+  installDate: '2025-12-13T22:42:24.800Z'
+  lastUpdated: '2025-12-13T22:42:24.800Z'
 modules:
   - core
   - bmm
 customModules: []
 ides:
   - claude-code
+  - github-copilot

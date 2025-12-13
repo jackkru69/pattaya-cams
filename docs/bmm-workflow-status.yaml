@@ -1,0 +1,74 @@
+# Workflow Status - thai-cams
+# BMad Method Workflow Tracking
+
+generated: "2025-12-14"
+project: "thai-cams"
+project_type: "Mobile/TV App (Tauri + Vue 3 + TypeScript)"
+selected_track: "bmad-method"
+field_type: "greenfield"
+workflow_path: "method-greenfield.yaml"
+
+workflow_status:
+  # Phase 0: Discovery (Optional)
+  - id: "brainstorm-project"
+    phase: 0
+    status: "skipped"
+    agent: "analyst"
+    command: "brainstorm-project"
+
+  - id: "research"
+    phase: 0
+    status: "skipped"
+    agent: "analyst"
+    command: "research"
+
+  - id: "product-brief"
+    phase: 0
+    status: "skipped"
+    agent: "analyst"
+    command: "product-brief"
+
+  # Phase 1: Planning
+  - id: "prd"
+    phase: 1
+    status: "docs/prd.md"
+    agent: "pm"
+    command: "prd"
+
+  - id: "create-ux-design"
+    phase: 1
+    status: "docs/ux-design-specification.md"
+    agent: "ux-designer"
+    command: "create-ux-design"
+
+  # Phase 2: Solutioning
+  - id: "create-architecture"
+    phase: 2
+    status: "required"
+    agent: "architect"
+    command: "create-architecture"
+
+  - id: "create-epics-and-stories"
+    phase: 2
+    status: "required"
+    agent: "pm"
+    command: "create-epics-and-stories"
+
+  - id: "test-design"
+    phase: 2
+    status: "recommended"
+    agent: "tea"
+    command: "test-design"
+
+  - id: "implementation-readiness"
+    phase: 2
+    status: "required"
+    agent: "architect"
+    command: "implementation-readiness"
+
+  # Phase 3: Implementation
+  - id: "sprint-planning"
+    phase: 3
+    status: "required"
+    agent: "sm"
+    command: "sprint-planning"
