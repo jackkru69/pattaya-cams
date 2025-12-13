@@ -1,0 +1,182 @@
+# Sprint Status - thai-cams
+
+**Project:** thai-cams
+**Generated:** 2025-12-14
+**Sprint:** 1 - MVP Foundation
+
+---
+
+## Sprint Overview
+
+| Metric | Value |
+|--------|-------|
+| **Total Epics** | 6 |
+| **Total Stories** | 30 |
+| **Estimated Points** | ~59 |
+| **Sprint Goal** | Deliver working MVP with List View, Player, and Favorites |
+
+---
+
+## Epic Status
+
+| Epic | Status | Stories | Progress |
+|------|--------|---------|----------|
+| E1: Core Infrastructure | 🟢 Done | 6 | 6/6 |
+| E2: Camera List View | 🟢 Done | 6 | 6/6 |
+| E3: Video Player | 🟢 Done | 4 | 4/4 |
+| E4: Favorites System | 🟢 Done | 4 | 4/4 |
+| E5: Map View | 🟢 Done | 6 | 6/6 |
+| E6: View Switching | 🟢 Done | 4 | 4/4 |
+
+**Legend:** 🔵 Ready | 🟡 In Progress | 🟢 Done | ⚪ Blocked | 🔴 At Risk
+
+---
+
+## Story Backlog
+
+### Epic 1: Core Infrastructure (Done)
+
+| ID | Story | Points | Status | Assignee |
+|----|-------|--------|--------|----------|
+| S1.1 | Project Dependencies Setup | 2 | 🟢 Done | - |
+| S1.2 | TypeScript Types Definition | 1 | 🟢 Done | - |
+| S1.3 | API Service Implementation | 2 | 🟢 Done | - |
+| S1.4 | Cache Service Implementation | 2 | 🟢 Done | - |
+| S1.5 | Pinia Stores Setup | 2 | 🟢 Done | - |
+| S1.6 | Platform Detection Composable | 1 | 🟢 Done | - |
+
+### Epic 2: Camera List View (Ready)
+
+| ID | Story | Points | Status | Assignee |
+|----|-------|--------|--------|----------|
+| S2.1 | Camera Card Component | 3 | ⚪ Blocked | - |
+| S2.2 | Camera Grid Component | 3 | ⚪ Blocked | - |
+| S2.3 | Focus Navigation Composable | 3 | ⚪ Blocked | - |
+| S2.4 | Video Preview Component | 3 | ⚪ Blocked | - |
+| S2.5 | List View Container | 2 | ⚪ Blocked | - |
+| S2.6 | Favorites Filter | 1 | ⚪ Blocked | - |
+
+### Epic 3: Video Player (Blocked by E1, E2)
+
+| ID | Story | Points | Status | Assignee |
+|----|-------|--------|--------|----------|
+| S3.1 | HLS Player Composable | 3 | ⚪ Blocked | - |
+| S3.2 | Fullscreen Player Component | 3 | ⚪ Blocked | - |
+| S3.3 | Player Overlay | 2 | ⚪ Blocked | - |
+| S3.4 | D-pad Player Controls | 2 | ⚪ Blocked | - |
+
+### Epic 4: Favorites System (Blocked by E1, E2, E3)
+
+| ID | Story | Points | Status | Assignee |
+|----|-------|--------|--------|----------|
+| S4.1 | Favorites Store | 2 | ⚪ Blocked | - |
+| S4.2 | Favorite Button Component | 2 | ⚪ Blocked | - |
+| S4.3 | Sorted Camera List | 1 | ⚪ Blocked | - |
+| S4.4 | Favorites Filter Integration | 1 | ⚪ Blocked | - |
+
+### Epic 5: Map View (Blocked by E1, E3, E4)
+
+| ID | Story | Points | Status | Assignee |
+|----|-------|--------|--------|----------|
+| S5.1 | Leaflet Map Integration | 3 | ⚪ Blocked | - |
+| S5.2 | Camera Markers | 2 | ⚪ Blocked | - |
+| S5.3 | Point-to-Point Navigation | 4 | ⚪ Blocked | - |
+| S5.4 | Preview Card Component | 2 | ⚪ Blocked | - |
+| S5.5 | Map Position Persistence | 1 | ⚪ Blocked | - |
+| S5.6 | Map Favorites Filter | 1 | ⚪ Blocked | - |
+
+### Epic 6: View Switching (Blocked by E2, E5)
+
+| ID | Story | Points | Status | Assignee |
+|----|-------|--------|--------|----------|
+| S6.1 | View Toggle Component | 2 | ⚪ Blocked | - |
+| S6.2 | App Header with Controls | 2 | ⚪ Blocked | - |
+| S6.3 | View Transition Animation | 1 | ⚪ Blocked | - |
+| S6.4 | Settings Store | 1 | ⚪ Blocked | - |
+
+---
+
+## Recommended Sprint Plan
+
+### Sprint 1: Core + List View + Player (MVP Core)
+**Goal:** Working app with camera list and video playback
+
+| Priority | Stories | Points |
+|----------|---------|--------|
+| P0 | E1: All (S1.1-S1.6) | 10 |
+| P0 | E2: S2.1-S2.5 | 14 |
+| P0 | E3: S3.1-S3.2 | 6 |
+| **Total** | 11 stories | **30 pts** |
+
+### Sprint 2: Favorites + Player Polish
+**Goal:** Complete favorites system and player controls
+
+| Priority | Stories | Points |
+|----------|---------|--------|
+| P1 | E2: S2.6 | 1 |
+| P1 | E3: S3.3-S3.4 | 4 |
+| P1 | E4: All (S4.1-S4.4) | 6 |
+| **Total** | 7 stories | **11 pts** |
+
+### Sprint 3: Map View
+**Goal:** Full map functionality
+
+| Priority | Stories | Points |
+|----------|---------|--------|
+| P1 | E5: All (S5.1-S5.6) | 13 |
+| **Total** | 6 stories | **13 pts** |
+
+### Sprint 4: View Switching + Polish
+**Goal:** Complete MVP with all features
+
+| Priority | Stories | Points |
+|----------|---------|--------|
+| P1 | E6: All (S6.1-S6.4) | 5 |
+| **Total** | 4 stories | **5 pts** |
+
+---
+
+## Current Sprint Details
+
+### Sprint 1: Core + List View + Player
+
+**Start Date:** TBD
+**End Date:** TBD
+**Capacity:** TBD
+
+#### Sprint Backlog
+
+| Story | Status | Notes |
+|-------|--------|-------|
+| S1.1 | 🟢 Done | Start here |
+| S1.2 | 🔵 Ready | |
+| S1.3 | 🔵 Ready | Need actual API URL |
+| S1.4 | 🔵 Ready | |
+| S1.5 | 🔵 Ready | |
+| S1.6 | 🔵 Ready | |
+| S2.1 | ⚪ Blocked | After E1 |
+| S2.2 | ⚪ Blocked | After S2.1 |
+| S2.3 | ⚪ Blocked | After S2.2 |
+| S2.4 | ⚪ Blocked | After S2.1 |
+| S2.5 | ⚪ Blocked | After S2.2 |
+| S3.1 | ⚪ Blocked | After E1 |
+| S3.2 | ⚪ Blocked | After S3.1, S2.5 |
+
+---
+
+## Blockers & Risks
+
+| Risk | Impact | Mitigation |
+|------|--------|------------|
+| Unknown API URL | High | Need to confirm Pattaya IOC API endpoint |
+| HLS in WebView | Medium | Test early on real device |
+| D-pad testing | Medium | Setup Android TV emulator |
+
+---
+
+## Notes
+
+- Start with S1.1 (dependencies setup)
+- API URL needs confirmation before S1.3
+- Test on real Android device early
+- Consider mock API for development if real API unavailable

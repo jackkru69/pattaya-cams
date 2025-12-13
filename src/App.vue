@@ -1,160 +1,143 @@
 <script setup lang="ts">
-import { ref } from "vue";
-import { invoke } from "@tauri-apps/api/core";
+import { ref, computed, onMounted } from 'vue';
+import { storeToRefs } from 'pinia';
+import type { Camera } from '@/types';
+import { useCameraStore, useSettingsStore } from '@/stores';
+import AppHeader from '@/components/common/AppHeader.vue';
+import ListView from '@/components/ListView.vue';
+import MapView from '@/components/map/MapView.vue';
+import FullscreenPlayer from '@/components/player/FullscreenPlayer.vue';
 
-const greetMsg = ref("");
-const name = ref("");
+const cameraStore = useCameraStore();
+const settingsStore = useSettingsStore();
 
-async function greet() {
-  // Learn more about Tauri commands at https://tauri.app/develop/calling-rust/
-  greetMsg.value = await invoke("greet", { name: name.value });
+const { cameras } = storeToRefs(cameraStore);
+const { viewMode } = storeToRefs(settingsStore);
+
+const selectedCamera = ref<Camera | null>(null);
+const isPlayerOpen = ref(false);
+
+const isListView = computed(() => viewMode.value === 'list');
+const isMapView = computed(() => viewMode.value === 'map');
+
+function openPlayer(camera: Camera) {
+  selectedCamera.value = camera;
+  isPlayerOpen.value = true;
 }
+
+function closePlayer() {
+  isPlayerOpen.value = false;
+  selectedCamera.value = null;
+}
+
+onMounted(() => {
+  cameraStore.loadCameras();
+});
 </script>
 
 <template>
-  <main class="container">
-    <h1>Welcome to Tauri + Vue</h1>
-
-    <div class="row">
-      <a href="https://vitejs.dev" target="_blank">
-        <img src="/vite.svg" class="logo vite" alt="Vite logo" />
-      </a>
-      <a href="https://tauri.app" target="_blank">
-        <img src="/tauri.svg" class="logo tauri" alt="Tauri logo" />
-      </a>
-      <a href="https://vuejs.org/" target="_blank">
-        <img src="./assets/vue.svg" class="logo vue" alt="Vue logo" />
-      </a>
-    </div>
-    <p>Click on the Tauri, Vite, and Vue logos to learn more.</p>
-
-    <form class="row" @submit.prevent="greet">
-      <input id="greet-input" v-model="name" placeholder="Enter a name..." />
-      <button type="submit">Greet</button>
-    </form>
-    <p>{{ greetMsg }}</p>
-  </main>
+  <div class="app">
+    <AppHeader />
+    
+    <main class="main-content">
+      <Transition name="view-fade" mode="out-in">
+        <ListView 
+          v-if="isListView" 
+          key="list"
+          @open-player="openPlayer" 
+        />
+        <MapView 
+          v-else-if="isMapView"
+          key="map"
+          :cameras="cameras"
+          @open-player="openPlayer"
+        />
+      </Transition>
+    </main>
+    
+    <FullscreenPlayer
+      :camera="selectedCamera"
+      :is-open="isPlayerOpen"
+      @close="closePlayer"
+    />
+  </div>
 </template>
 
-<style scoped>
-.logo.vite:hover {
-  filter: drop-shadow(0 0 2em #747bff);
-}
-
-.logo.vue:hover {
-  filter: drop-shadow(0 0 2em #249b73);
-}
-
-</style>
 <style>
 :root {
-  font-family: Inter, Avenir, Helvetica, Arial, sans-serif;
+  /* Colors - Dark Theme */
+  --bg-primary: #121212;
+  --bg-secondary: #1e1e1e;
+  --bg-elevated: #2d2d2d;
+  --text-primary: #ffffff;
+  --text-secondary: #b3b3b3;
+  --accent: #1db954;
+  --accent-soft: rgba(29, 185, 84, 0.2);
+  --error: #ff5252;
+  --favorite: #ff6b6b;
+
+  /* Spacing */
+  --safe-margin: 16px;
+  --card-gap: 16px;
+  --grid-columns: 2;
+}
+
+@media (min-width: 960px) {
+  :root {
+    --safe-margin: 48px;
+    --card-gap: 24px;
+    --grid-columns: 4;
+  }
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: 16px;
-  line-height: 24px;
-  font-weight: 400;
-
-  color: #0f0f0f;
-  background-color: #f6f6f6;
-
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
+  line-height: 1.5;
+  color: var(--text-primary);
+  background: var(--bg-primary);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  -webkit-text-size-adjust: 100%;
 }
 
-.container {
-  margin: 0;
-  padding-top: 10vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  text-align: center;
+.app {
+  min-height: 100vh;
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: 0.75s;
+.main-content {
+  min-height: calc(100vh - 70px);
 }
 
-.logo.tauri:hover {
-  filter: drop-shadow(0 0 2em #24c8db);
+/* View transition */
+.view-fade-enter-active,
+.view-fade-leave-active {
+  transition: opacity 0.2s ease;
 }
 
-.row {
-  display: flex;
-  justify-content: center;
+.view-fade-enter-from,
+.view-fade-leave-to {
+  opacity: 0;
 }
 
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
+/* Focus styles for accessibility */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
-a:hover {
-  color: #535bf2;
-}
-
-h1 {
-  text-align: center;
-}
-
-input,
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  color: #0f0f0f;
-  background-color: #ffffff;
-  transition: border-color 0.25s;
-  box-shadow: 0 2px 2px rgba(0, 0, 0, 0.2);
-}
-
-button {
-  cursor: pointer;
-}
-
-button:hover {
-  border-color: #396cd8;
-}
-button:active {
-  border-color: #396cd8;
-  background-color: #e8e8e8;
-}
-
-input,
-button {
-  outline: none;
-}
-
-#greet-input {
-  margin-right: 5px;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    color: #f6f6f6;
-    background-color: #2f2f2f;
-  }
-
-  a:hover {
-    color: #24c8db;
-  }
-
-  input,
-  button {
-    color: #ffffff;
-    background-color: #0f0f0f98;
-  }
-  button:active {
-    background-color: #0f0f0f69;
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
-
 </style>

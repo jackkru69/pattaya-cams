@@ -44,31 +44,31 @@ workflow_status:
   # Phase 2: Solutioning
   - id: "create-architecture"
     phase: 2
-    status: "required"
+    status: "docs/architecture.md"
     agent: "architect"
     command: "create-architecture"
 
   - id: "create-epics-and-stories"
     phase: 2
-    status: "required"
+    status: "docs/sprint-artifacts/"
     agent: "pm"
     command: "create-epics-and-stories"
 
   - id: "test-design"
     phase: 2
-    status: "recommended"
+    status: "skipped"
     agent: "tea"
     command: "test-design"
 
   - id: "implementation-readiness"
     phase: 2
-    status: "required"
+    status: "skipped"
     agent: "architect"
     command: "implementation-readiness"
 
   # Phase 3: Implementation
   - id: "sprint-planning"
     phase: 3
-    status: "required"
+    status: "docs/sprint-artifacts/sprint-status.yaml"
     agent: "sm"
     command: "sprint-planning"
