@@ -81,29 +81,32 @@ export function useHlsPlayer(
         console.log('Fragment loaded');
       });
 
-    } else if (videoRef.value.canPlayType('application/vnd.apple.mpegurl')) {
-      // Safari native HLS support
-      console.log('Using native HLS');
+    } else {
+      // Fallback: try native HLS (Safari, WebKit, iOS)
+      // WebKit in Tauri may not report support via canPlayType but still works
+      console.log('Trying native HLS fallback');
       videoRef.value.src = url;
       videoRef.value.muted = muted;
-      
-      videoRef.value.addEventListener('loadedmetadata', () => {
+
+      const onLoadedMetadata = () => {
         console.log('Native HLS loaded');
         isLoading.value = false;
         if (autoplay) {
           videoRef.value?.play().catch(() => {});
         }
-      });
+      };
 
-      videoRef.value.addEventListener('error', (e) => {
+      const onError = (e: Event) => {
         console.error('Native HLS error:', e);
         isLoading.value = false;
-        error.value = 'Stream error';
-      });
-    } else {
-      error.value = 'HLS not supported';
-      isLoading.value = false;
-      console.error('HLS not supported in this browser');
+        error.value = 'HLS not supported in this browser';
+      };
+
+      videoRef.value.addEventListener('loadedmetadata', onLoadedMetadata, { once: true });
+      videoRef.value.addEventListener('error', onError, { once: true });
+
+      // Try to load
+      videoRef.value.load();
     }
   }
 

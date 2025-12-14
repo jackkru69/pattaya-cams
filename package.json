@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "vue-tsc --noEmit && vite build",
     "preview": "vite preview",
-    "tauri": "tauri"
+    "tauri": "tauri",
+    "tauri:dev": "env -u LD_LIBRARY_PATH tauri dev",
+    "tauri:build": "env -u LD_LIBRARY_PATH tauri build"
   },
   "dependencies": {
     "@tanstack/vue-virtual": "^3.13.13",

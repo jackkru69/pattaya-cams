@@ -170,13 +170,11 @@ export function captureSnapshot(
         onComplete?.(null);
       }
     });
-  } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
-    video.src = proxiedUrl;
-    video.play().catch(() => {});
   } else {
-    cleanup();
-    onComplete?.(null);
-    return;
+    // Fallback: try native HLS (Safari, WebKit, Tauri)
+    video.src = proxiedUrl;
+    video.load();
+    video.play().catch(() => {});
   }
 
   // Capture when we have data
