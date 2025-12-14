@@ -2,5 +2,5 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 fn main() {
-    thai_cams_lib::run()
+    pattaya_cams_lib::run()
 }

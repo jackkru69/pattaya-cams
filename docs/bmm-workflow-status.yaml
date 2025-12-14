@@ -1,8 +1,8 @@
-# Workflow Status - thai-cams
+# Workflow Status - pattaya-cams
 # BMad Method Workflow Tracking
 
 generated: "2025-12-14"
-project: "thai-cams"
+project: "pattaya-cams"
 project_type: "Mobile/TV App (Tauri + Vue 3 + TypeScript)"
 selected_track: "bmad-method"
 field_type: "greenfield"

@@ -9,7 +9,7 @@ const { isTV } = usePlatform();
 <template>
   <header class="app-header" :class="{ 'is-tv': isTV }">
     <div class="header-content">
-      <h1 class="app-title">Thai Cams</h1>
+      <h1 class="app-title">Pattaya Cams</h1>
       <div class="header-controls">
         <FilterToggle />
         <ViewToggle />

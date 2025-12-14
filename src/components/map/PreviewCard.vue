@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { computed } from 'vue';
+import { ref, computed, watch, onMounted } from 'vue';
 import type { Camera } from '@/types';
 import { useFavoritesStore } from '@/stores';
+import { getCachedSnapshot, captureSnapshot } from '@/composables';
 
 const props = defineProps<{
   camera: Camera;
@@ -16,6 +17,27 @@ const emit = defineEmits<{
 const favoritesStore = useFavoritesStore();
 
 const isFavorite = computed(() => favoritesStore.isFavorite(props.camera.id));
+const thumbnail = ref<string | null>(getCachedSnapshot(props.camera.id));
+const loading = ref(false);
+
+// Load snapshot when preview opens
+function loadSnapshot() {
+  const cached = getCachedSnapshot(props.camera.id);
+  if (cached) {
+    thumbnail.value = cached;
+    return;
+  }
+
+  loading.value = true;
+  captureSnapshot(props.camera.id, props.camera.streamUrl, (dataUrl) => {
+    thumbnail.value = dataUrl;
+    loading.value = false;
+  });
+}
+
+// Load on mount and when camera changes
+onMounted(loadSnapshot);
+watch(() => props.camera.id, loadSnapshot);
 
 function toggleFavorite(e: Event) {
   e.stopPropagation();
@@ -31,10 +53,13 @@ function toggleFavorite(e: Event) {
     
     <div class="preview-thumbnail">
       <img
-        v-if="camera.thumbnail"
-        :src="camera.thumbnail"
+        v-if="thumbnail"
+        :src="thumbnail"
         :alt="camera.name"
       />
+      <div v-else-if="loading" class="placeholder loading">
+        <span>⏳</span>
+      </div>
       <div v-else class="placeholder">
         <span>📷</span>
       </div>
@@ -128,6 +153,15 @@ function toggleFavorite(e: Event) {
   justify-content: center;
   font-size: 32px;
   opacity: 0.5;
+}
+
+.placeholder.loading span {
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
 }
 
 .preview-info {

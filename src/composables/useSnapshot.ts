@@ -1,8 +1,9 @@
 import { ref } from 'vue';
 import Hls from 'hls.js';
+import { getProxiedStreamUrl, isProxyAvailable } from '@/utils';
 
 const SNAPSHOT_CACHE_KEY = 'camera_snapshots';
-const SNAPSHOT_TTL = 3600000; // 1 hour
+const SNAPSHOT_TTL = 86400000; // 24 hours
 
 interface SnapshotCache {
   [cameraId: string]: {
@@ -85,10 +86,18 @@ export function captureSnapshot(
     return;
   }
 
+  // Check if proxy is available (dev mode only)
+  if (!isProxyAvailable()) {
+    onComplete?.(null);
+    return;
+  }
+
   loadingSnapshots.value.add(cameraId);
 
+  // Use proxied URL to bypass CORS
+  const proxiedUrl = getProxiedStreamUrl(streamUrl);
+
   const video = document.createElement('video');
-  video.crossOrigin = 'anonymous';
   video.muted = true;
   video.playsInline = true;
 
@@ -148,7 +157,7 @@ export function captureSnapshot(
       maxMaxBufferLength: 2,
     });
 
-    hls.loadSource(streamUrl);
+    hls.loadSource(proxiedUrl);
     hls.attachMedia(video);
 
     hls.on(Hls.Events.MANIFEST_PARSED, () => {
@@ -162,7 +171,7 @@ export function captureSnapshot(
       }
     });
   } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
-    video.src = streamUrl;
+    video.src = proxiedUrl;
     video.play().catch(() => {});
   } else {
     cleanup();

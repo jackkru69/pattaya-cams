@@ -5,13 +5,13 @@ inputDocuments:
   - docs/ux-design-specification.md
 workflowType: 'architecture'
 lastStep: 5
-project_name: 'thai-cams'
+project_name: 'thapattayai-cams'
 user_name: 'Jackkru69'
 date: '2025-12-14'
 status: 'complete'
 ---
 
-# Architecture Decision Document - thai-cams
+# Architecture Decision Document - pattaya-cams
 
 **Author:** Jackkru69
 **Date:** 2025-12-14
@@ -20,7 +20,7 @@ status: 'complete'
 
 ## Executive Summary
 
-Thai-cams — персональное медиа-приложение для просмотра городских камер Паттайи. Архитектура оптимизирована для dual-platform (Android Mobile + TV) с единым codebase на Tauri 2 + Vue 3 + TypeScript.
+Pattaya-cams — персональное медиа-приложение для просмотра городских камер Паттайи. Архитектура оптимизирована для dual-platform (Android Mobile + TV) с единым codebase на Tauri 2 + Vue 3 + TypeScript.
 
 **Ключевые архитектурные принципы:**
 - TV-first, Mobile-ready — проектируем для D-pad, адаптируем для touch

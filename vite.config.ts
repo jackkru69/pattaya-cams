@@ -35,5 +35,12 @@ export default defineConfig(async () => ({
       // 3. tell vite to ignore watching `src-tauri`
       ignored: ["**/src-tauri/**"],
     },
+    proxy: {
+      // Proxy HLS streams to bypass CORS for snapshot capture
+      "/live": {
+        target: "https://stream1.ioc.pattaya.go.th",
+        changeOrigin: true,
+      },
+    },
   },
 }));

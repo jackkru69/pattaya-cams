@@ -4,13 +4,13 @@ inputDocuments:
   - docs/prd.md
 workflowType: 'ux-design'
 lastStep: 10
-project_name: 'thai-cams'
+project_name: 'pattaya-cams'
 user_name: 'Jackkru69'
 date: '2025-12-14'
 status: 'complete'
 ---
 
-# UX Design Specification thai-cams
+# UX Design Specification pattaya-cams
 
 **Author:** Jackkru69
 **Date:** 2025-12-14
@@ -21,7 +21,7 @@ status: 'complete'
 
 ### Project Vision
 
-Thai-cams — персональное медиа-приложение для просмотра городских камер видеонаблюдения Паттайи. Приложение использует TV-first подход с полной поддержкой D-pad навигации, позволяя комфортно просматривать камеры с дивана используя пульт ДУ.
+Pattaya-cams — персональное медиа-приложение для просмотра городских камер видеонаблюдения Паттайи. Приложение использует TV-first подход с полной поддержкой D-pad навигации, позволяя комфортно просматривать камеры с дивана используя пульт ДУ.
 
 **Платформы:** Android Mobile + Android TV
 **Подход:** Dual-platform adaptive UI

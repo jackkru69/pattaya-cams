@@ -93,8 +93,11 @@ onMounted(() => {
 
 <style scoped>
 .list-view {
-  min-height: 100vh;
+  height: 100%;
   background: var(--bg-primary, #121212);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
 }
 
 .state-container {

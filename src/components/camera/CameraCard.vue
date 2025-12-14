@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { ref, computed, onMounted } from 'vue';
+import { ref, computed, watch } from 'vue';
+import { useIntersectionObserver } from '@vueuse/core';
 import type { Camera } from '@/types';
 import { useFavoritesStore } from '@/stores';
 import { getCachedSnapshot, captureSnapshot } from '@/composables';
@@ -17,17 +18,33 @@ const emit = defineEmits<{
 }>();
 
 const favoritesStore = useFavoritesStore();
+const cardRef = ref<HTMLElement | null>(null);
 const snapshot = ref<string | null>(null);
 const loadingSnapshot = ref(false);
+const hasBeenVisible = ref(false);
 
 const isFavorite = computed(() => favoritesStore.isFavorite(props.camera.id));
 
-// Load or capture snapshot on mount
-onMounted(() => {
-  const cached = getCachedSnapshot(props.camera.id);
-  if (cached) {
-    snapshot.value = cached;
-  } else {
+// Check cache immediately
+const cached = getCachedSnapshot(props.camera.id);
+if (cached) {
+  snapshot.value = cached;
+}
+
+// Lazy load snapshot when card becomes visible
+useIntersectionObserver(
+  cardRef,
+  ([{ isIntersecting }]) => {
+    if (isIntersecting && !hasBeenVisible.value) {
+      hasBeenVisible.value = true;
+    }
+  },
+  { rootMargin: '100px' }
+);
+
+// Capture snapshot when first visible and not cached
+watch(hasBeenVisible, (visible) => {
+  if (visible && !snapshot.value && !loadingSnapshot.value) {
     loadingSnapshot.value = true;
     captureSnapshot(props.camera.id, props.camera.streamUrl, (dataUrl) => {
       snapshot.value = dataUrl;
@@ -64,6 +81,7 @@ function toggleFavorite(e: Event) {
 
 <template>
   <div
+    ref="cardRef"
     class="camera-card"
     :class="{ focused: isFocused || showPreview, favorite: isFavorite }"
     tabindex="0"
@@ -119,17 +137,22 @@ function toggleFavorite(e: Event) {
   cursor: pointer;
   transition: transform 0.15s ease-out, box-shadow 0.15s ease-out;
   outline: none;
+  /* Virtualization: browser skips rendering off-screen cards */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 200px;
 }
 
 .camera-card:hover,
 .camera-card.focused {
-  transform: scale(1.05);
+  transform: scale(1.02);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
 }
 
 .camera-card.focused {
-  outline: 3px solid var(--accent, #1db954);
-  outline-offset: 4px;
+  /* Use box-shadow spread instead of outline to avoid clipping */
+  box-shadow:
+    0 0 0 3px var(--accent, #1db954),
+    0 8px 24px rgba(0, 0, 0, 0.4);
 }
 
 .camera-preview {

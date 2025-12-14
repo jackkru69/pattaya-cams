@@ -3,7 +3,7 @@
 # Version: 6.0.0-alpha.16
 # Date: 2025-12-13T22:42:24.791Z
 
-project_name: thai-cams
+project_name: pattaya-cams
 user_skill_level: expert
 sprint_artifacts: '{project-root}/docs/sprint-artifacts'
 tea_use_mcp_enhancements: false

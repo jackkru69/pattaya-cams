@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed, onMounted } from 'vue';
+import { ref, computed, onMounted, watch } from 'vue';
 import { storeToRefs } from 'pinia';
 import type { Camera } from '@/types';
 import { useCameraStore, useSettingsStore } from '@/stores';
@@ -19,6 +19,14 @@ const isPlayerOpen = ref(false);
 
 const isListView = computed(() => viewMode.value === 'list');
 const isMapView = computed(() => viewMode.value === 'map');
+
+// Close player when switching views
+watch(viewMode, () => {
+  if (isPlayerOpen.value) {
+    isPlayerOpen.value = false;
+    selectedCamera.value = null;
+  }
+});
 
 function openPlayer(camera: Camera) {
   selectedCamera.value = camera;
@@ -96,8 +104,9 @@ onMounted(() => {
   box-sizing: border-box;
 }
 
-html, body {
+html, body, #app {
   height: 100%;
+  overflow: hidden;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: 16px;
   line-height: 1.5;
@@ -108,11 +117,15 @@ html, body {
 }
 
 .app {
-  min-height: 100vh;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
 }
 
 .main-content {
-  min-height: calc(100vh - 70px);
+  flex: 1;
+  overflow: hidden;
 }
 
 /* View transition */

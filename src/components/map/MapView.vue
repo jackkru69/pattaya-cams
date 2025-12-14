@@ -205,11 +205,18 @@ watch(
 onMounted(() => {
   initMap();
   updateMarkers();
-  
+
+  // For TV mode, focus first marker but don't show preview automatically
   if (isTV.value && sortedCameras.value.length > 0) {
-    focusMarker(0);
+    focusedMarkerIndex.value = 0;
+    const camera = sortedCameras.value[0];
+    if (map.value) {
+      map.value.panTo([camera.lat, camera.lng]);
+    }
+    updateMarkers();
+    // Don't set selectedCamera - user must press Enter to show preview
   }
-  
+
   window.addEventListener('keydown', handleKeydown);
 });
 
