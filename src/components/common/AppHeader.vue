@@ -25,6 +25,9 @@ const { isTV } = usePlatform();
   z-index: 100;
   background: var(--bg-primary, #121212);
   border-bottom: 1px solid var(--bg-secondary, #1e1e1e);
+  padding-top: var(--sat, env(safe-area-inset-top, 0px));
+  padding-left: var(--sal, env(safe-area-inset-left, 0px));
+  padding-right: var(--sar, env(safe-area-inset-right, 0px));
 }
 
 .header-content {

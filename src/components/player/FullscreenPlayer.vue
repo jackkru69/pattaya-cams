@@ -102,12 +102,31 @@ function handleVideoClick() {
   showOverlayWithTimeout();
 }
 
+// Handle Android back button via popstate
+function handlePopState() {
+  if (props.isOpen) {
+    handleClose();
+  }
+}
+
+// Push history state when player opens, so Android back gesture works
+watch(
+  () => props.isOpen,
+  (open) => {
+    if (open) {
+      history.pushState({ player: true }, '');
+    }
+  }
+);
+
 onMounted(() => {
   window.addEventListener('keydown', handleKeydown);
+  window.addEventListener('popstate', handlePopState);
 });
 
 onUnmounted(() => {
   window.removeEventListener('keydown', handleKeydown);
+  window.removeEventListener('popstate', handlePopState);
   if (overlayTimeout.value) {
     clearTimeout(overlayTimeout.value);
   }
@@ -265,6 +284,9 @@ onUnmounted(() => {
   align-items: center;
   justify-content: space-between;
   padding: 16px;
+  padding-top: calc(16px + var(--sat, env(safe-area-inset-top, 0px)));
+  padding-left: calc(16px + var(--sal, env(safe-area-inset-left, 0px)));
+  padding-right: calc(16px + var(--sar, env(safe-area-inset-right, 0px)));
   gap: 16px;
 }
 

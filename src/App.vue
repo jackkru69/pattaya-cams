@@ -84,6 +84,12 @@ onMounted(() => {
   --error: #ff5252;
   --favorite: #ff6b6b;
 
+  /* Safe area insets for edge-to-edge */
+  --sat: env(safe-area-inset-top, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+  --sal: env(safe-area-inset-left, 0px);
+  --sar: env(safe-area-inset-right, 0px);
+
   /* Spacing */
   --safe-margin: 16px;
   --card-gap: 16px;
